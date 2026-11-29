@@ -71,7 +71,7 @@ def adaptive_status_by_year(pathways_summary_csv, trajectories_csv, trigger1=180
     op1 = pd.to_numeric(ps_ad["stage1_scheduled_opening_year"], errors="coerce")
     op2 = pd.to_numeric(ps_ad["stage2_scheduled_opening_year"], errors="coerce")
     status = {}
-    for year in range(1, 41):
+    for year in range(0, 41):
         g = ad[ad.year == year]
         frac_both = (g.stage == 3).mean()
         frac_s1 = (g.stage >= 1).mean()
@@ -94,19 +94,20 @@ def adaptive_status_by_year(pathways_summary_csv, trajectories_csv, trigger1=180
     return status
 
 
-DEFAULT_TAG = "scenario_ctt_bike_18_7"
+DEFAULT_TAG = "latest"  # plain results/<phase> folders after cleanup
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default=DEFAULT_TAG)
-    ap.add_argument("--years", default="1-40")
+    ap.add_argument("--years", default="0-40")
     args = ap.parse_args()
     tag = args.tag
     lo, hi = (int(x) for x in args.years.split("-"))
     years = list(range(lo, hi + 1))
 
-    traj = pd.read_csv(ROOT / "results" / tag / "05_appraisal" / "05_niba_pathway_trajectories.csv")
+    res_base = ROOT / "results" / ("05_appraisal" if tag == "latest" else tag / "05_appraisal")
+    traj = pd.read_csv(res_base / "05_niba_pathway_trajectories.csv")
     disc = traj["discount_rate"].iloc[0]
     base_cols = ["bike_time_cost", "bike_health_cost", "car_time_cost", "car_co2_cost",
                  "car_noise_cost", "car_air_cost", "car_acc_cost", "pt_time_cost",
@@ -139,7 +140,7 @@ def main():
     series = {}
     for name, fn in {**BENEFITS, **COSTS}.items():
         d["_v"] = fn(d) * d["disc_factor"]
-        series[name] = d.groupby(["plan", "year"])["_v"].mean().unstack("year").cumsum(axis=1) / 1e6
+        series[name] = d.groupby(["plan", "year"])["_v"].mean().unstack("year").reindex(columns=range(0, 41), fill_value=0.0).cumsum(axis=1) / 1e6
     tot = sum(series[k] for k in all_keys)
 
     # only legend components that are non-zero anywhere
@@ -152,19 +153,19 @@ def main():
     # fixed-plan statuses: static1/2 built from Year 1 (both stages for static2);
     # staged1 = Stage 1 at Y8 then both at Y15; staged2 = Stage 1 at Y6 then both at Y25
     plan_status = {
-        "static1": {y: "Stage 1 built" for y in range(1, 41)},
-        "static2": {y: "All stages built" for y in range(1, 41)},
-        "staged1": {y: ("All stages built" if y >= 15 else "Stage 1 built" if y >= 8 else "") for y in range(1, 41)},
-        "staged2": {y: ("All stages built" if y >= 25 else "Stage 1 built" if y >= 6 else "") for y in range(1, 41)},
+        "static1": {y: ("Stage 1 built" if y >= 1 else "") for y in range(0, 41)},
+        "static2": {y: ("All stages built" if y >= 1 else "") for y in range(0, 41)},
+        "staged1": {y: ("All stages built" if y >= 15 else "Stage 1 built" if y >= 8 else "") for y in range(0, 41)},
+        "staged2": {y: ("All stages built" if y >= 25 else "Stage 1 built" if y >= 6 else "") for y in range(0, 41)},
         "flexible": {},  # filled from adaptive_status_by_year below
     }
     status = adaptive_status_by_year(
-        ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_summary.csv",
-        ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_trajectories.csv",
+        ROOT / "results" / ("04_adaptive_planning" if tag == "latest" else tag / "04_adaptive_planning") / "04_pathways_summary.csv",
+        ROOT / "results" / ("04_adaptive_planning" if tag == "latest" else tag / "04_adaptive_planning") / "04_pathways_trajectories.csv",
     )
     plan_status["flexible"] = adaptive_status_by_year(
-        ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_summary.csv",
-        ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_trajectories.csv",
+        ROOT / "results" / ("04_adaptive_planning" if tag == "latest" else tag / "04_adaptive_planning") / "04_pathways_summary.csv",
+        ROOT / "results" / ("04_adaptive_planning" if tag == "latest" else tag / "04_adaptive_planning") / "04_pathways_trajectories.csv",
     )
 
     out = ROOT / "figures" / ("npv_lifecycle_seq" if tag == DEFAULT_TAG else tag + "_seq")
@@ -172,13 +173,13 @@ def main():
     for f in out.glob("*.png"):
         f.unlink()
 
-    ad_all = pd.read_csv(ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_trajectories.csv")
+    ad_all = pd.read_csv(ROOT / "results" / ("04_adaptive_planning" if tag == "latest" else tag / "04_adaptive_planning") / "04_pathways_trajectories.csv")
     ad_all = ad_all[ad_all.plan == "adaptive"]
     staged_stage = {
-        "static1": {y: 1 for y in range(1, 41)},
-        "static2": {y: 3 for y in range(1, 41)},
-        "staged1": {y: (3 if y >= 15 else 1 if y >= 8 else 0) for y in range(1, 41)},
-        "staged2": {y: (3 if y >= 25 else 1 if y >= 6 else 0) for y in range(1, 41)},
+        "static1": {y: (1 if y >= 1 else 0) for y in range(0, 41)},
+        "static2": {y: (3 if y >= 1 else 0) for y in range(0, 41)},
+        "staged1": {y: (3 if y >= 15 else 1 if y >= 8 else 0) for y in range(0, 41)},
+        "staged2": {y: (3 if y >= 25 else 1 if y >= 6 else 0) for y in range(0, 41)},
     }
     for year in years:
         ad_y = ad_all[ad_all.year == year]
