@@ -1,7 +1,7 @@
 {
   "surrogate_fingerprint": "8fdddf09f0307c9a2aba",
-  "surrogate_artifact_sha256": "9dccada29feac7fd2e3ba18e039bc122a729535d0ed420627612432a8ba6471a",
-  "response_table_fingerprint": "66f64149a60a68b74ba0",
+  "surrogate_artifact_sha256": "fe4f8d6a59ffe45c8c11dcb4755880f4acdba1961b0ff7d03f5b6e1b66be9d73",
+  "response_table_fingerprint": "8fff95b7c1754e3b043e",
   "surrogate_format_version": 3,
   "transport_uncertainties": [
     "PASSENGER_DEMAND_GROWTH",

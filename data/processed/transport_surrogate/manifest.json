@@ -358,7 +358,7 @@
     "test_004_stage2",
     "test_004_stage3"
   ],
-  "design_sha256": "56323527a5cca02f946b4b5bd7e5a0232bc4b0c43a11c78977160964c55a6b3f",
+  "design_sha256": "84160f90aa1eb3be635a9ac465a42857575400b38aa2ccb42990830f6803da3e",
   "training_counts_by_stage": {
     "0": 25,
     "1": 25,
@@ -192849,7 +192849,7 @@
     "od_threshold": 0.0,
     "drive_occupancy": 1.14
   },
-  "source_fingerprint": "aa015daf18fd42cdf211",
+  "source_fingerprint": "295cf874c48e0e3c0f80",
   "source_convergence_passed": true,
   "gp_diagnostics": {
     "mode": "pooled",
@@ -192922,10 +192922,10 @@
           8,
           9
         ],
-        "fit_seconds": 1.0855602999217808
+        "fit_seconds": 1.5263781000103336
       }
     },
-    "fit_seconds": 1.0855602999217808
+    "fit_seconds": 1.5263781000103336
   },
   "validation": {
     "od": {
@@ -193226,12 +193226,12 @@
       "passed": true,
       "checks": {
         "total_benefit_mae": {
-          "value": 412641.22161521914,
-          "limit": 1250974.0532123114,
+          "value": 411734.72795742354,
+          "limit": 1000000.0,
           "passed": true
         },
         "total_benefit_p95_error": {
-          "value": 821652.7215416193,
+          "value": 821873.8383196592,
           "limit": 5000000.0,
           "passed": true
         },
@@ -193282,15 +193282,15 @@
         },
         "bike_time": {
           "n": 15,
-          "mean_reference": 17353047.36191943,
-          "mean_absolute_error": 2769.996631336212,
-          "rmse": 3803.2605652856205,
-          "nrmse": 0.00012962841303803155,
-          "median_absolute_relative_error": 0.0001174650055902306,
-          "max_absolute_relative_error": 0.0003969436764257815,
+          "mean_reference": 9271485.304796956,
+          "mean_absolute_error": 1479.9696287314098,
+          "rmse": 2032.0277877276633,
+          "nrmse": 0.00012962841303735243,
+          "median_absolute_relative_error": 0.00011746500559557796,
+          "max_absolute_relative_error": 0.00039694367642423626,
           "material": true,
-          "mean_absolute_reference": 17353047.36191943,
-          "error_limit_chf_per_year": 1735304.736191943,
+          "mean_absolute_reference": 9271485.304796956,
+          "error_limit_chf_per_year": 1000000.0,
           "passed": true
         },
         "car_acc": {
@@ -193425,14 +193425,14 @@
         },
         "operation": {
           "n": 15,
-          "mean_reference": -450559.8933333334,
+          "mean_reference": -901119.7866666669,
           "mean_absolute_error": 0.0,
           "rmse": 0.0,
           "nrmse": 0.0,
           "median_absolute_relative_error": null,
           "max_absolute_relative_error": null,
           "material": false,
-          "mean_absolute_reference": 450559.8933333334,
+          "mean_absolute_reference": 901119.7866666669,
           "error_limit_chf_per_year": 1000000.0,
           "passed": null
         },
@@ -193581,15 +193581,15 @@
         },
         "total": {
           "n": 15,
-          "mean_reference": 25019481.064246226,
-          "mean_absolute_error": 412641.22161521914,
-          "rmse": 477897.3227257166,
-          "nrmse": 0.012128830744750121,
-          "median_absolute_relative_error": 0.015272757387725893,
-          "max_absolute_relative_error": 0.0655735395595798,
+          "mean_reference": 16487359.113790464,
+          "mean_absolute_error": 411734.72795742354,
+          "rmse": 477253.5066167688,
+          "nrmse": 0.019002150964064903,
+          "median_absolute_relative_error": 0.02317530623059357,
+          "max_absolute_relative_error": 0.09470220900484048,
           "material": false,
-          "mean_absolute_reference": 25019481.064246226,
-          "error_limit_chf_per_year": 2501948.1064246227,
+          "mean_absolute_reference": 16487359.113790464,
+          "error_limit_chf_per_year": 1648735.9113790465,
           "passed": null
         },
         "upfront": {
@@ -193690,12 +193690,12 @@
           },
           "total_cost": {
             "n": 5,
-            "mean_reference": 2193749708.467759,
-            "mean_absolute_error": 841986.1413550854,
-            "rmse": 994581.3082410843,
-            "nrmse": 0.0007921371180528072,
-            "median_absolute_relative_error": 0.00038665055453565036,
-            "max_absolute_relative_error": 0.0008902483639793038
+            "mean_reference": 1994198603.8078427,
+            "mean_absolute_error": 671376.8505784034,
+            "rmse": 801025.731310254,
+            "nrmse": 0.0006682341590962071,
+            "median_absolute_relative_error": 0.00033169743374848623,
+            "max_absolute_relative_error": 0.0007985806550519422
           },
           "walk_share": {
             "n": 5,
@@ -193764,12 +193764,12 @@
           },
           "total_cost": {
             "n": 5,
-            "mean_reference": 2165934550.0784636,
-            "mean_absolute_error": 644664.3933751583,
-            "rmse": 756327.6665321457,
-            "nrmse": 0.0006063039092087399,
-            "median_absolute_relative_error": 0.00035107667098143613,
-            "max_absolute_relative_error": 0.0005938927351197194
+            "mean_reference": 1968933831.396442,
+            "mean_absolute_error": 515933.2385239601,
+            "rmse": 610574.2498885612,
+            "nrmse": 0.0005129304072525023,
+            "median_absolute_relative_error": 0.00031186468970781394,
+            "max_absolute_relative_error": 0.0005297948229795755
           },
           "walk_share": {
             "n": 5,
@@ -193838,12 +193838,12 @@
           },
           "total_cost": {
             "n": 5,
-            "mean_reference": 2179812011.1279345,
-            "mean_absolute_error": 256224.5481370449,
-            "rmse": 361771.8930104807,
-            "nrmse": 0.00028896482061402243,
-            "median_absolute_relative_error": 7.712749514457571e-05,
-            "max_absolute_relative_error": 0.00029387964332013375
+            "mean_reference": 1980948676.6262543,
+            "mean_absolute_error": 201887.1033880234,
+            "rmse": 278836.507843086,
+            "nrmse": 0.0002333644819936947,
+            "median_absolute_relative_error": 7.93686987967827e-05,
+            "max_absolute_relative_error": 0.00024400414139557253
           },
           "walk_share": {
             "n": 5,
@@ -193912,12 +193912,12 @@
           },
           "total_cost": {
             "n": 5,
-            "mean_reference": 2152074955.9892845,
-            "mean_absolute_error": 343987.16689777374,
-            "rmse": 472393.75377697474,
-            "nrmse": 0.0003800662642833583,
-            "median_absolute_relative_error": 9.665517944297482e-05,
-            "max_absolute_relative_error": 0.00038251343367839047
+            "mean_reference": 1956614549.2105842,
+            "mean_absolute_error": 273953.7881527424,
+            "rmse": 372737.2265966088,
+            "nrmse": 0.00031427714596919866,
+            "median_absolute_relative_error": 8.257337479082424e-05,
+            "max_absolute_relative_error": 0.0003487211747327061
           },
           "walk_share": {
             "n": 5,
@@ -193940,7 +193940,7 @@
       "current_parameters": {
         "N_YEARS": 40,
         "APPRAISAL_START_YEAR": 2026,
-        "DISCOUNT_RATE": 0.02,
+        "DISCOUNT_RATE": 0.04,
         "PASSENGER_DEMAND_GROWTH": 0.0,
         "PASSENGER_DEMAND_GROWTH_Y40": 0.2,
         "PT_ASC_SHIFT": 0.0,
@@ -193970,7 +193970,7 @@
         "C_TT_PT_WAITING": 26.52,
         "C_TT_PT_ACCESS": 26.52,
         "C_TT_PT_TRANSFER": 26.52,
-        "C_TT_BIKE": 35.0,
+        "C_TT_BIKE": 18.7,
         "C_TT_WALK": 16.0,
         "C_TT_BIKE_LANE": 24.5,
         "BENEFIT_HEALTH_BIKE_PER_KM": 1.306,
@@ -193993,7 +193993,7 @@
         "LOCAL_AIR_COST_MULTIPLIER_Y40": 0.65,
         "C_ACCIDENT_BIKE": 0.39,
         "C_ACCIDENT_BIKE_LANE": 0.25,
-        "OPEX_RATE": 0.02,
+        "OPEX_RATE": 0.04,
         "OPEX_MULTIPLIER": 1.0,
         "CAPEX_MULTIPLIER": 1.0,
         "C_FLEX": 1000000,
@@ -194009,17 +194009,17 @@
     },
     "passed": true
   },
-  "artifact_sha256": "9dccada29feac7fd2e3ba18e039bc122a729535d0ed420627612432a8ba6471a",
+  "artifact_sha256": "fe4f8d6a59ffe45c8c11dcb4755880f4acdba1961b0ff7d03f5b6e1b66be9d73",
   "validation_data_sha256": "9abd500fa4aaf2844091a0876564ea3c5c5cbb55ba725800f1dea543150714e1",
   "validation_passed": true,
   "validation_status": "passed",
-  "runtime_seconds": 1925.6455317999935,
+  "runtime_seconds": 510.21940520001226,
   "response_table": {
     "file": "response_table.npz",
     "schema": "transport_response_v1",
-    "fingerprint": "66f64149a60a68b74ba0",
-    "sha256": "5fa02bd2d84a7b049498e1205a08e9d04f136956ca8a462ae3fead08916675cf",
+    "fingerprint": "8fff95b7c1754e3b043e",
+    "sha256": "238e3e12710221305e045dd0a4004934e080bab43b3327171e8e182b0770b856",
     "n_conditions": 1024,
-    "preparation_seconds": 344.3761928000022
+    "preparation_seconds": 397.2320660999976
   }
 }

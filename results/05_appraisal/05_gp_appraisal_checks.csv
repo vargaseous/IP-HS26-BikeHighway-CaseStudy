@@ -1,6 +1,6 @@
 ﻿index,value,limit,passed
-total_benefit_mae,412641.22161521914,1250974.0532123114,True
-total_benefit_p95_error,821652.7215416193,5000000.0,True
+total_benefit_mae,411734.72795742354,1000000.0,True
+total_benefit_p95_error,821873.8383196592,5000000.0,True
 material_total_sign_errors,0.0,0.0,True
 material_component_failures,0.0,0.0,True
 maximum_mode_share_error_pp,0.20552244232623362,1.0,True
