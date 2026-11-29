@@ -94,9 +94,12 @@ def adaptive_status_by_year(pathways_summary_csv, trajectories_csv, trigger1=180
     return status
 
 
+DEFAULT_TAG = "scenario_ctt_bike_18_7"
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="scenario_ctt_bike_18_7")
+    ap.add_argument("--tag", default=DEFAULT_TAG)
     ap.add_argument("--years", default="1-40")
     args = ap.parse_args()
     tag = args.tag
@@ -164,7 +167,7 @@ def main():
         ROOT / "results" / tag / "04_adaptive_planning" / "04_pathways_trajectories.csv",
     )
 
-    out = ROOT / "figures" / tag / "npv_lifecycle_seq"
+    out = ROOT / "figures" / ("npv_lifecycle_seq" if tag == DEFAULT_TAG else tag + "_seq")
     out.mkdir(parents=True, exist_ok=True)
     for f in out.glob("*.png"):
         f.unlink()
