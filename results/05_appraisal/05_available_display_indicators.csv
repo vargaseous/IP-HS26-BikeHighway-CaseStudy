@@ -2,8 +2,9 @@
 NPV_MCHF,NPV versus baseline (CHF million),higher
 pct_acceptable_years,Years meeting all requirements (%),higher
 failure_years,Years failing any requirement,lower
-delta_final_pt_share_pp,Final PT-share change (percentage points),higher
-avoided_co2_tonnes,Avoided life-cycle CO2 (tonnes),higher
+delta_final_bike_share_pp,Year-40 cycling share change (percentage points),higher
+delta_final_bike_tt_hours,Year-40 cycling person-hours change (person-hours/peak hour),lower
+delta_cumulative_bike_dist_km,Cumulative cycling distance change (km),higher
 additional_expenditure_MCHF,"Additional CAPEX + OPEX (CHF million, discounted)",lower
 final_pt_trips,Final PT trips (trips/peak hour),higher
 final_bike_trips,Final Cycling trips (trips/peak hour),higher

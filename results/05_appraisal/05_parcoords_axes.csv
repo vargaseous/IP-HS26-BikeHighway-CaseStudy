@@ -1,6 +1,7 @@
 ﻿indicator,favourable_direction,sample_minimum,sample_maximum
 NPV_MCHF,higher,-2.3770877410497633,481.95608620417624
 pct_acceptable_years,higher,47.5,100.0
-delta_final_pt_share_pp,higher,-0.27844243456161544,0.0
-avoided_co2_tonnes,higher,0.0,25673.610919808038
+delta_final_bike_share_pp,higher,0.0,0.7459350895374223
+delta_final_bike_tt_hours,lower,-297.374374639081,0.0
+delta_cumulative_bike_dist_km,higher,0.0,170259.44187690644
 additional_expenditure_MCHF,lower,0.0,75.65616272993036
